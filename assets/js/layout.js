@@ -363,6 +363,33 @@
       : '<p class="empty">還沒有任何文章。</p>';
   };
 
+  /* ---------- 暴雷 / 打碼：點一下才顯示 ---------- */
+  document.addEventListener("click", function (e) {
+    var sp = e.target.closest && e.target.closest(".spoiler:not(.revealed)");
+    if (!sp) return;
+    e.preventDefault();
+    sp.classList.add("revealed");
+    sp.removeAttribute("tabindex");
+    sp.removeAttribute("role");
+    sp.removeAttribute("aria-label");
+  });
+  document.addEventListener("keydown", function (e) {
+    if ((e.key === "Enter" || e.key === " ") && e.target.classList && e.target.classList.contains("spoiler") &&
+        !e.target.classList.contains("revealed")) {
+      e.preventDefault();
+      e.target.click();
+    }
+  });
+  // 讓 .spoiler 可以用鍵盤操作
+  GUA.prepareSpoilers = function (root) {
+    Array.prototype.forEach.call((root || document).querySelectorAll(".spoiler:not(.revealed)"), function (sp) {
+      if (sp.querySelector("img")) sp.classList.add("spoiler-img");
+      sp.setAttribute("tabindex", "0");
+      sp.setAttribute("role", "button");
+      sp.setAttribute("aria-label", "暴雷內容，按一下顯示");
+    });
+  };
+
   /* ---------- 組裝 ---------- */
   function init() {
     var main = document.querySelector("main.doc");
@@ -421,6 +448,7 @@
     });
 
     GUA.refresh();
+    GUA.prepareSpoilers(main);
     var ticking = false;
     window.addEventListener("scroll", function () {
       if (ticking) return;

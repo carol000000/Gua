@@ -23,7 +23,8 @@
     '<header class="post-head no-toc">' +
       '<p class="eyebrow"><a href="/' + c + '/">' + LABEL[c] + "</a>" + (meta.group ? " / " + esc(meta.group) : "") + "</p>" +
       "<h1>" + esc(meta.title) + "</h1>" +
-      '<div class="post-meta">' + (meta.date ? "<time>" + esc(meta.date) + "</time>" : "") + (tags ? "<span>" + tags + "</span>" : "") + "</div>" +
+      '<div class="post-meta">' + (meta.date ? "<time>" + esc(meta.date) + "</time>" : "") +
+        (tags ? "<span>" + tags + "</span>" : "") + "</div>" +
     "</header>";
   var src = "/content/" + c + "/" + encodeURIComponent(id) + ".md";
   var foot = SITE.repo
@@ -49,6 +50,15 @@
     });
   }
 
+  // 暴雷：||文字|| 或 ||![說明](圖片)||，點一下才顯示（跟 Discord 一樣）
+  // 程式碼裡的 || 不會被轉換
+  function spoilers(html) {
+    return html.split(/(<pre[\s\S]*?<\/pre>|<code[\s\S]*?<\/code>)/).map(function (part, i) {
+      if (i % 2) return part;
+      return part.replace(/\|\|(?!\s)([\s\S]+?)\|\|/g, '<span class="spoiler">$1</span>');
+    }).join("");
+  }
+
   fetch(src)
     .then(function (r) {
       if (!r.ok) throw new Error(r.status);
@@ -57,8 +67,9 @@
     .then(function (md) {
       var body = document.createElement("div");
       body.className = "post-body";
-      body.innerHTML = window.marked ? marked.parse(md) : "<pre>" + esc(md) + "</pre>";
+      body.innerHTML = window.marked ? spoilers(marked.parse(md)) : "<pre>" + esc(md) + "</pre>";
       callouts(body);
+      GUA.prepareSpoilers(body);
       // 外部連結開新分頁
       body.querySelectorAll("a[href^='http']").forEach(function (a) {
         a.target = "_blank";
