@@ -59,6 +59,18 @@
     }).join("");
   }
 
+  // 小字：//文字//（網址的 https:// 和程式碼裡的 // 不會被轉換）
+  function smallText(html) {
+    return html.split(/(<pre[\s\S]*?<\/pre>|<code[\s\S]*?<\/code>)/).map(function (part, i) {
+      if (i % 2) return part;
+      // 先把 HTML 標籤換成記號，避免動到 href="https://..." 這類屬性
+      var tags = [];
+      var t = part.replace(/<[^>]+>/g, function (m) { tags.push(m); return "\u0000" + (tags.length - 1) + "\u0000"; });
+      t = t.replace(/(^|[^:\w])\/\/(?!\s)([^\n]+?)\/\//g, '$1<small class="small-text">$2</small>');
+      return t.replace(/\u0000(\d+)\u0000/g, function (m, n) { return tags[n]; });
+    }).join("");
+  }
+
   fetch(src)
     .then(function (r) {
       if (!r.ok) throw new Error(r.status);
@@ -67,7 +79,7 @@
     .then(function (md) {
       var body = document.createElement("div");
       body.className = "post-body";
-      body.innerHTML = window.marked ? spoilers(marked.parse(md)) : "<pre>" + esc(md) + "</pre>";
+      body.innerHTML = window.marked ? smallText(spoilers(marked.parse(md))) : "<pre>" + esc(md) + "</pre>";
       callouts(body);
       GUA.prepareSpoilers(body);
       // 外部連結開新分頁

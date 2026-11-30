@@ -374,6 +374,9 @@ button { font: inherit; color: inherit; }
 .hljs-title, .hljs-function .hljs-title, .hljs-section { color: var(--hl-fn); }
 .hljs-type, .hljs-class .hljs-title, .hljs-params, .hljs-variable { color: var(--hl-type); }
 
+/* 小字：//文字// */
+.small-text { font-size: .82em; color: var(--text-3); }
+
 /* 暴雷 / 打碼：點一下才顯示 */
 .spoiler {
   border-radius: 4px;
