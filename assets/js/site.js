@@ -49,6 +49,7 @@ window.SITE = {
       date: "2026-11-15",
       desc: "頻道的起源",
       tags: ["心得", "YouTube"],
+      cover: "/images/yt_profile.jpg",
     },
      {
       id: "university-application-guide",        
@@ -56,6 +57,7 @@ window.SITE = {
       date: "2026-11-21",
       desc: "過程心得，面試心得入口",
       tags: ["特殊選才", "心得"],
+      cover: "/images/Run-away0000.png",
     },
     {
       id: "university-application-AS",        
@@ -63,6 +65,14 @@ window.SITE = {
       date: "2026-11-21",
       desc: "亞洲大學面試心得",
       tags: ["特殊選才", "心得","面試"],
+    },
+    {
+      id: "university-application-FCU",        
+      title: "面試心得-逢甲大學",
+      date: "2026-11-21",
+      desc: "逢甲大學面試心得",
+      tags: ["特殊選才", "心得","面試"],
+      cover:"/images/cfu-food.jpg",
     },
   ],
 

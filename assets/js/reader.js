@@ -20,11 +20,14 @@
   document.title = meta.title + " | " + SITE.title;
   var tags = (meta.tags || []).map(function (t) { return '<span class="tag">' + esc(t) + "</span>"; }).join("");
   var head =
-    '<header class="post-head no-toc">' +
+    '<header class="post-head no-toc' + (meta.cover ? " has-cover" : "") + '"><div class="post-head-text">' +
       '<p class="eyebrow"><a href="/' + c + '/">' + LABEL[c] + "</a>" + (meta.group ? " / " + esc(meta.group) : "") + "</p>" +
       "<h1>" + esc(meta.title) + "</h1>" +
       '<div class="post-meta">' + (meta.date ? "<time>" + esc(meta.date) + "</time>" : "") +
         (tags ? "<span>" + tags + "</span>" : "") + "</div>" +
+      "</div>" +
+      // 有 cover 才在標題旁放圖（跟列表一樣是正方形、不裁切）
+      (meta.cover ? '<img class="post-cover" src="' + esc(meta.cover) + '" alt="">' : "") +
     "</header>";
   var src = "/content/" + c + "/" + encodeURIComponent(id) + ".md";
   var foot = SITE.repo

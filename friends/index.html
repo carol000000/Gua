@@ -24,7 +24,7 @@
       <span>
         <span class="friend-name">凱蒂霸斯</span>
         <span class="friend-desc">喜歡玩 MINECRAFT</span>
-        <span class="friend-site">YouTube</span>
+        <span class="friend-site">電神</span>
       </span>
     </a>
 
@@ -33,7 +33,7 @@
       <span>
         <span class="friend-name">su2u4</span>
         <span class="friend-desc">一個廢物</span>
-        <span class="friend-site">GitHub</span>
+        <span class="friend-site">電神</span>
       </span>
     </a>
 
@@ -42,7 +42,7 @@
       <span>
         <span class="friend-name">Leaf94</span>
         <span class="friend-desc">喜歡寫程式</span>
-        <span class="friend-site">YouTube</span>
+        <span class="friend-site">電神</span>
       </span>
     </a>
 
@@ -59,7 +59,7 @@
       <span>
         <span class="friend-name">LuYishan</span>
         <span class="friend-desc">我是廢物</span>
-        <span class="friend-site">個人網站</span>
+        <span class="friend-site">電神</span>
       </span>
     </a>
     <a class="friend" href=" https://wowkfccc.link/zh-TW/" target="_blank" rel="noopener">
@@ -67,7 +67,7 @@
       <span>
         <span class="friend-name">wow肯德基爺爺欸</span>
         <span class="friend-desc">大佬別電，群除我佬</span>
-        <span class="friend-site">個人網站</span>
+        <span class="friend-site">電神</span>
       </span>
     </a>
     <a class="friend" href="http://steventeng.uk/" target="_blank" rel="noopener">
@@ -75,10 +75,70 @@
       <span>
         <span class="friend-name">Steven</span>
         <span class="friend-desc">好玩😊</span>
-        <span class="friend-site">個人網站</span>
+        <span class="friend-site">電神</span>
+      </span>
+    </a>
+     </a>
+    <a class="friend" href="https://moyan-5hx.pages.dev/zh" target="_blank" rel="noopener">
+      <img src="https://moyan-5hx.pages.dev/moyan-mark.png" alt="">
+      <span>
+        <span class="friend-name">魔閻Moyan</span>
+        <span class="friend-desc">玩學術玩到陌路</span>
+        <span class="friend-site">電神</span>
       </span>
     </a>
   </div>
+
+  <h2>交換友站</h2>
+  <p>請先透過 <a href="https://discord.com/users/1149703872424726558" target="_blank">Discord</a> 聯絡我，確認後再進行交換。</p>
+
+  <!-- 我的友站資料：改這裡就好，下面的終端機會自動顯示 -->
+  <script>
+    var ME = {
+      name: "青呱 GUA",
+      desc: "廢物一枚",
+      url: "https://guatw.net",
+      avatar: "https://guatw.net/images/IMG_9209.png",
+    };
+  </script>
+
+  <div class="term">
+    <div class="term-bar">
+      <img class="term-icon" src="/images/mark.png" alt="">
+      <span class="term-title">gua@guatw: ~</span>
+      <button class="term-copy" type="button">Copy</button>
+    </div>
+    <div class="term-body">
+      <p><span class="term-prompt"><b class="u">gua@guatw</b>:<b class="d">~</b>$</span> cat friend-link.txt</p>
+      <div id="term-out"></div>
+      <p><span class="term-prompt"><b class="u">gua@guatw</b>:<b class="d">~</b>$</span> <span class="term-cursor"></span></p>
+    </div>
+  </div>
 </main>
+<script>
+  var rows = [["名稱", ME.name], ["介紹", ME.desc], ["網址", ME.url], ["頭像", ME.avatar]];
+  var text = rows.map(function (r) { return r[0] + "：" + r[1]; }).join("\n");
+  document.getElementById("term-out").innerHTML = rows.map(function (r) {
+    return '<p><span class="term-key">' + GUA.esc(r[0]) + "：</span>" + GUA.esc(r[1]) + "</p>";
+  }).join("");
+
+  var btn = document.querySelector(".term-copy");
+  btn.addEventListener("click", function () {
+    function done(ok) {
+      btn.textContent = ok ? "Copied!" : "Failed";
+      setTimeout(function () { btn.textContent = "Copy"; }, 1500);
+    }
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); });
+    } else {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { done(document.execCommand("copy")); } catch (e) { done(false); }
+      ta.remove();
+    }
+  });
+</script>
 </body>
 </html>

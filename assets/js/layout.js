@@ -279,11 +279,15 @@
 
     function item(it) {
       var tags = (it.tags || []).map(function (t) { return '<span class="tag">' + GUA.esc(t) + "</span>"; }).join("");
-      return '<li><a class="entry" href="' + GUA.readUrl(collection, it.id) + '">' +
-        '<span class="entry-meta">' + GUA.esc(it.date || "") + (it.group ? " · " + GUA.esc(it.group) : "") + "</span>" +
-        '<span class="entry-title">' + GUA.esc(it.title) + "</span>" +
-        (it.desc ? '<span class="entry-desc">' + GUA.esc(it.desc) + "</span>" : "") +
-        (tags ? '<span class="entry-tags">' + tags + "</span>" : "") +
+      return '<li><a class="entry' + (it.cover ? " has-cover" : "") + '" href="' + GUA.readUrl(collection, it.id) + '">' +
+        '<span class="entry-text">' +
+          '<span class="entry-meta">' + GUA.esc(it.date || "") + (it.group ? " · " + GUA.esc(it.group) : "") + "</span>" +
+          '<span class="entry-title">' + GUA.esc(it.title) + "</span>" +
+          (it.desc ? '<span class="entry-desc">' + GUA.esc(it.desc) + "</span>" : "") +
+          (tags ? '<span class="entry-tags">' + tags + "</span>" : "") +
+        "</span>" +
+        // 有 cover 才顯示預覽圖
+        (it.cover ? '<img class="entry-cover" src="' + GUA.esc(it.cover) + '" alt="" loading="lazy">' : "") +
         "</a></li>";
     }
 
