@@ -63,6 +63,27 @@
   }
 
   // 小字：//文字//（網址的 https:// 和程式碼裡的 // 不會被轉換）
+  // 自訂表情：<名稱>，名稱要在 site.js 的 emoji 裡（程式碼裡的不會被轉換）
+  // 只有表情、沒有其他字的段落會顯示成大圖（跟 Discord 一樣）
+  function emoji(md) {
+    var map = SITE.emoji || {};
+    return md.split(/(```[\s\S]*?```|`[^`\n]*`)/).map(function (part, i) {
+      if (i % 2) return part;
+      return part.replace(/<([^<>\s\/]+)>/g, function (m, name) {
+        if (!Object.prototype.hasOwnProperty.call(map, name)) return m;
+        return '<img class="emoji" src="' + esc(map[name]) + '" alt="' + esc(name) + '" title="' + esc(name) + '">';
+      });
+    }).join("");
+  }
+  function jumboEmoji(root) {
+    root.querySelectorAll("p").forEach(function (p) {
+      if (!p.querySelector("img.emoji")) return;
+      var clone = p.cloneNode(true);
+      clone.querySelectorAll("img.emoji").forEach(function (e) { e.remove(); });
+      if (!clone.textContent.trim() && !clone.children.length) p.classList.add("emoji-only");
+    });
+  }
+
   function smallText(html) {
     return html.split(/(<pre[\s\S]*?<\/pre>|<code[\s\S]*?<\/code>)/).map(function (part, i) {
       if (i % 2) return part;
@@ -82,8 +103,9 @@
     .then(function (md) {
       var body = document.createElement("div");
       body.className = "post-body";
-      body.innerHTML = window.marked ? smallText(spoilers(marked.parse(md))) : "<pre>" + esc(md) + "</pre>";
+      body.innerHTML = window.marked ? smallText(spoilers(marked.parse(emoji(md)))) : "<pre>" + esc(md) + "</pre>";
       callouts(body);
+      jumboEmoji(body);
       GUA.prepareSpoilers(body);
       // 外部連結開新分頁
       body.querySelectorAll("a[href^='http']").forEach(function (a) {

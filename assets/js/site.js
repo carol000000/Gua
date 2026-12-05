@@ -29,6 +29,27 @@ window.SITE = {
     },
   ],
 
+  // 自訂表情：文章裡寫 <名稱> 就會變成圖片，名稱可以自己改（中文也可以）
+  emoji: {
+    a001: "/images/a001.png",
+    a002: "/images/a002.png",
+    a003: "/images/a003.png",
+    a004: "/images/a004.png",
+    a005: "/images/a005.png",
+    a006: "/images/a006.png",
+    a007: "/images/a007.png",
+    a008: "/images/a008.png",
+    a009: "/images/a009.jpg",
+    a010: "/images/a010.png",
+    a011: "/images/a011.png",
+    a012: "/images/a012.png",
+    a013: "/images/a013.png",
+    a014: "/images/a014.png", //cry
+    a015: "/images/a015.png",
+    a016: "/images/a016.png",
+    gua: "/images/mark.png",
+  },
+
   // 不在選單上的頁面，要讓側欄亮哪一項
   aliases: {
     "/other/comic.html": "/other/comics.html",
@@ -69,10 +90,18 @@ window.SITE = {
     {
       id: "university-application-FCU",        
       title: "面試心得-逢甲大學",
-      date: "2026-11-21",
+      date: "2026-12-04",
       desc: "逢甲大學面試心得",
       tags: ["特殊選才", "心得","面試"],
       cover:"/images/cfu-food.jpg",
+    },
+    {
+      id: "university-application-PU",        
+      title: "面試心得-靜宜大學",
+      date: "2026-12-05",
+      desc: "靜宜大學面試心得",
+      tags: ["特殊選才", "心得","面試"],
+      cover:"/images/pu-000.jpg",
     },
   ],
 

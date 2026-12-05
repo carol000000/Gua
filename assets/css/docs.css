@@ -374,6 +374,18 @@ button { font: inherit; color: inherit; }
 .hljs-title, .hljs-function .hljs-title, .hljs-section { color: var(--hl-fn); }
 .hljs-type, .hljs-class .hljs-title, .hljs-params, .hljs-variable { color: var(--hl-type); }
 
+/* 自訂表情：<名稱> */
+.doc img.emoji {
+  display: inline-block;
+  width: 1.6em;
+  height: 1.6em;
+  margin: 0 .05em;
+  object-fit: contain;
+  vertical-align: -.45em;
+  border-radius: 0;
+}
+.doc p.emoji-only img.emoji { width: 3.2em; height: 3.2em; vertical-align: middle; }
+
 /* 小字：//文字// */
 .small-text { font-size: .82em; color: var(--text-3); }
 
