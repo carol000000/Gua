@@ -447,6 +447,7 @@ button { font: inherit; color: inherit; }
 }
 .tag + .tag { margin-left: 6px; }
 .tag.hot { background: var(--orange-soft); color: var(--orange-text); }
+.tag.pin { margin-right: 8px; font-weight: 600; }
 .empty { color: var(--text-3); }
 
 /* 首頁：自介 */

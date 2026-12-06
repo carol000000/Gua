@@ -232,7 +232,11 @@
   GUA.sorted = function (collection) {
     return (SITE[collection] || [])
       .map(function (it, i) { return { it: it, i: i }; })
-      .sort(function (a, b) { return String(b.it.date || "").localeCompare(String(a.it.date || "")) || a.i - b.i; })
+      // 置頂（pinned: true）的排最前面，其他依日期新到舊
+      .sort(function (a, b) {
+        return (b.it.pinned ? 1 : 0) - (a.it.pinned ? 1 : 0) ||
+          String(b.it.date || "").localeCompare(String(a.it.date || "")) || a.i - b.i;
+      })
       .map(function (x) { return x.it; });
   };
 
@@ -281,7 +285,7 @@
       var tags = (it.tags || []).map(function (t) { return '<span class="tag">' + GUA.esc(t) + "</span>"; }).join("");
       return '<li><a class="entry' + (it.cover ? " has-cover" : "") + '" href="' + GUA.readUrl(collection, it.id) + '">' +
         '<span class="entry-text">' +
-          '<span class="entry-meta">' + GUA.esc(it.date || "") + (it.group ? " · " + GUA.esc(it.group) : "") + "</span>" +
+          '<span class="entry-meta">' + (it.pinned ? '<span class="tag hot pin">置頂</span>' : "") + GUA.esc(it.date || "") + (it.group ? " · " + GUA.esc(it.group) : "") + "</span>" +
           '<span class="entry-title">' + GUA.esc(it.title) + "</span>" +
           (it.desc ? '<span class="entry-desc">' + GUA.esc(it.desc) + "</span>" : "") +
           (tags ? '<span class="entry-tags">' + tags + "</span>" : "") +

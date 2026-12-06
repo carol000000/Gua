@@ -30,6 +30,6 @@ window.COMICS = {
     "/images/a005.png", "/images/a006.png", "/images/a007.png", "/images/a008.png",
     "/images/a009.jpg", "/images/a010.png", "/images/a011.png", "/images/a012.png",
     "/images/a013.png", "/images/a014.png", "/images/a015.png", "/images/a016.png",
-    "/images/mark.png",
+    "/images/mark.png","/images/Run-away0000.png",
   ],
 };
