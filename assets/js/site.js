@@ -75,7 +75,7 @@ window.SITE = {
     },
      {
       id: "university-application-guide",        
-      title: "特殊選才紀錄",
+      title: "JAVA入門到女裝 從特選到陌路",
       date: "2026-11-21",
       desc: "特選好好玩，嗚嗚嗚我落榜了不玩了(?",
       tags: ["特殊選才", "心得"],
