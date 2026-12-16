@@ -713,6 +713,54 @@ a.card:hover .card-icon svg { color: var(--orange); }
 }
 @keyframes term-blink { 50% { opacity: 0; } }
 
+/* PDF 文件 */
+.pdf-entry { display: flex; align-items: center; gap: 16px; }
+.pdf-badge {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 60px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--orange-soft);
+  color: var(--orange-text);
+  font-size: 13px;
+  font-weight: 700;
+}
+.pdf-bar {
+  position: sticky;
+  top: var(--top-h);
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 -8px 16px;
+  padding: 10px 8px;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--divider);
+}
+.pdf-bar button.btn { min-width: 36px; justify-content: center; padding: 0 10px; }
+.pdf-bar button.btn:hover { border-color: var(--accent); color: var(--accent-text); }
+.pdf-page { margin-right: auto; color: var(--text-2); font-size: 14px; }
+.pdf-zoom { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--text-3); }
+.pdf-zoom span { min-width: 3em; text-align: center; }
+.pdf-pages { overflow-x: auto; padding-bottom: 8px; }
+.pdf-sheet {
+  margin: 0 auto 16px;
+  background: #fff;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+.pdf-sheet canvas { display: block; width: 100%; height: 100%; }
+@media (max-width: 560px) {
+  .pdf-page { width: 100%; margin-right: 0; }
+  .pdf-bar { gap: 6px; }
+}
+
 /* 朋友們 */
 .friends { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
 .friend {

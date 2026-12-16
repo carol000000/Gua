@@ -25,7 +25,20 @@ window.SITE = {
       children: [
         { title: "圖片與漫畫", href: "/other/comics.html" },
         { title: "Discord Bot", href: "/other/dcbot.html" },
+        { title: "PDF 文件", href: "/other/pdf.html" },
       ],
+    },
+  ],
+
+  // PDF 文件：檔案放進 /pdf/，再在這裡加一筆
+  // 打開某一份：/other/pdf.html?id=xxx（文章裡也可以用這個網址連過去）
+  pdfs: [
+    {
+      id: "116-special-admission",
+      title: "116 特殊玄才公開備審-資工",
+      file: "/pdf/116特殊選才公開備審-資工-點陣.pdf",
+      date: "2026-12-13",
+      desc: "公開備審，僅供參考",
     },
   ],
 

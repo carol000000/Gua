@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PDF 文件 | 青呱 GUA</title>
+  <link rel="icon" href="/images/mark.png">
+  <link rel="stylesheet" href="/assets/css/docs.css">
+  <script src="/assets/js/site.js"></script>
+  <script src="/assets/js/layout.js"></script>
+</head>
+<body>
+<!--
+  PDF 文件
+  - /other/pdf.html        → 文件列表
+  - /other/pdf.html?id=xxx → 直接閱讀那一份
+  清單在 /assets/js/site.js 的 pdfs 裡
+-->
+<main class="doc">
+  <p class="eyebrow"><a href="/other/">其他</a></p>
+  <h1 id="title">PDF 文件</h1>
+  <div id="app"></div>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+(function () {
+  var esc = GUA.esc;
+  var list = SITE.pdfs || [];
+  var app = document.getElementById("app");
+  var id = new URLSearchParams(location.search).get("id");
+  var doc = null;
+  list.forEach(function (p) { if (p.id === id) doc = p; });
+
+  /* ---------- 文件列表 ---------- */
+  if (!doc) {
+    app.innerHTML = '<p class="lead">備審資料和各種文件，點進去可以直接在網頁上看。</p>' +
+      (list.length
+        ? '<ul class="entry-list">' + list.map(function (p) {
+            return '<li><a class="entry pdf-entry" href="/other/pdf.html?id=' + encodeURIComponent(p.id) + '">' +
+              '<span class="pdf-badge">PDF</span>' +
+              '<span class="entry-text">' +
+                '<span class="entry-meta">' + esc(p.date || "") + "</span>" +
+                '<span class="entry-title">' + esc(p.title) + "</span>" +
+                (p.desc ? '<span class="entry-desc">' + esc(p.desc) + "</span>" : "") +
+              "</span></a></li>";
+          }).join("") + "</ul>"
+        : '<p class="empty">還沒有任何文件。</p>');
+    return;
+  }
+
+  /* ---------- 閱讀器 ---------- */
+  document.title = doc.title + " | " + SITE.title;
+  document.getElementById("title").textContent = doc.title;
+  document.querySelector(".eyebrow").innerHTML = '<a href="/other/">其他</a> / <a href="/other/pdf.html">PDF 文件</a>';
+  document.querySelector("main.doc").classList.add("wide");
+  document.querySelector(".shell") && document.querySelector(".shell").classList.add("is-wide");
+
+  app.innerHTML =
+    (doc.desc ? '<p class="lead">' + esc(doc.desc) + "</p>" : "") +
+    '<div class="pdf-bar">' +
+      '<a class="btn" href="/other/pdf.html">← 列表</a>' +
+      '<span class="pdf-page" id="pageNum">載入中…</span>' +
+      '<span class="pdf-zoom">' +
+        '<button class="btn" type="button" id="zoomOut" aria-label="縮小">−</button>' +
+        '<span id="zoomVal">100%</span>' +
+        '<button class="btn" type="button" id="zoomIn" aria-label="放大">+</button>' +
+      "</span>" +
+      '<a class="btn" href="' + esc(doc.file) + '" target="_blank" rel="noopener">新分頁開啟</a>' +
+      '<a class="btn btn-primary" href="' + esc(doc.file) + '" download>下載</a>' +
+    "</div>" +
+    '<div class="pdf-pages" id="pages"></div>';
+
+  var pagesEl = document.getElementById("pages");
+  var pageNum = document.getElementById("pageNum");
+  var zoomVal = document.getElementById("zoomVal");
+
+  if (!window.pdfjsLib) {
+    pageNum.textContent = "閱讀器載入失敗";
+    pagesEl.innerHTML = '<p class="empty">請改用上面的「新分頁開啟」或「下載」。</p>';
+    return;
+  }
+  pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+
+  var pdf = null, sizes = [], zoom = 1, rendered = {}, observer = null;
+
+  // 每頁先放一個同尺寸的空框，捲到附近才真的畫出來（30 頁也不會卡）
+  function layout() {
+    var width = pagesEl.clientWidth * zoom;
+    rendered = {};
+    if (observer) observer.disconnect();
+    pagesEl.innerHTML = sizes.map(function (s, i) {
+      var h = width * s.h / s.w;
+      return '<div class="pdf-sheet" data-i="' + (i + 1) + '" style="width:' + width + "px;height:" + h + 'px"></div>';
+    }).join("");
+    zoomVal.textContent = Math.round(zoom * 100) + "%";
+    observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) render(e.target); });
+    }, { rootMargin: "800px 0px" });
+    pagesEl.querySelectorAll(".pdf-sheet").forEach(function (el) { observer.observe(el); });
+    updatePage();
+  }
+
+  function render(el) {
+    var n = Number(el.dataset.i);
+    if (rendered[n]) return;
+    rendered[n] = true;
+    pdf.getPage(n).then(function (page) {
+      var cssW = el.clientWidth;
+      var base = page.getViewport({ scale: 1 });
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      var vp = page.getViewport({ scale: cssW / base.width * dpr });
+      var canvas = document.createElement("canvas");
+      canvas.width = vp.width;
+      canvas.height = vp.height;
+      canvas.setAttribute("aria-label", "第 " + n + " 頁");
+      return page.render({ canvasContext: canvas.getContext("2d"), viewport: vp }).promise.then(function () {
+        el.innerHTML = "";
+        el.appendChild(canvas);
+      });
+    });
+  }
+
+  // 目前看到第幾頁
+  function updatePage() {
+    var sheets = pagesEl.querySelectorAll(".pdf-sheet"), cur = 1;
+    var mid = window.innerHeight / 2;
+    sheets.forEach(function (el) { if (el.getBoundingClientRect().top < mid) cur = Number(el.dataset.i); });
+    pageNum.textContent = "第 " + cur + " / " + sizes.length + " 頁";
+  }
+  window.addEventListener("scroll", updatePage, { passive: true });
+
+  function setZoom(z) {
+    // 放大縮小時保持在同一頁
+    var keep = (pageNum.textContent.match(/第 (\d+)/) || [])[1];
+    zoom = Math.min(3, Math.max(0.5, Math.round(z * 100) / 100));
+    layout();
+    var target = keep && pagesEl.querySelector('[data-i="' + keep + '"]');
+    if (target) target.scrollIntoView();
+  }
+  document.getElementById("zoomIn").onclick = function () { setZoom(zoom + 0.25); };
+  document.getElementById("zoomOut").onclick = function () { setZoom(zoom - 0.25); };
+
+  var lastW = 0;
+  window.addEventListener("resize", function () {
+    if (!pdf || Math.abs(pagesEl.clientWidth - lastW) < 40) return;
+    lastW = pagesEl.clientWidth;
+    layout();
+  });
+
+  pdfjsLib.getDocument(doc.file).promise.then(function (p) {
+    pdf = p;
+    var jobs = [];
+    for (var i = 1; i <= pdf.numPages; i++) {
+      jobs.push(pdf.getPage(i).then(function (page) {
+        var v = page.getViewport({ scale: 1 });
+        return { w: v.width, h: v.height };
+      }));
+    }
+    return Promise.all(jobs);
+  }).then(function (s) {
+    sizes = s;
+    lastW = pagesEl.clientWidth;
+    layout();
+  }).catch(function () {
+    pageNum.textContent = "讀取失敗";
+    pagesEl.innerHTML = '<p class="empty">PDF 讀取失敗（' + esc(doc.file) + '），請改用上面的「新分頁開啟」或「下載」。</p>';
+  });
+})();
+</script>
+</body>
+</html>
