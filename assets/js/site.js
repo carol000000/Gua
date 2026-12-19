@@ -62,6 +62,7 @@ window.SITE = {
     a016: "/images/a016.png",
     gua: "/images/mark.png",
     run:"/images/Run-away0000.png",
+    trpd:"/images/trpd.png",
   },
 
   // 不在選單上的頁面，要讓側欄亮哪一項
